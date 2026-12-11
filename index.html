@@ -3,707 +3,414 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CV — David Ibañez Marquez</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --dark:        #1e293b;
-      --accent:      #2563eb;
-      --accent-soft: #dbeafe;
-      --text:        #1e293b;
-      --muted:       #64748b;
-      --border:      #e2e8f0;
-      --bg:          #ffffff;
-      --sidebar-bg:  #f8fafc;
-    }
-
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      font-size: 10pt;
-      line-height: 1.5;
-      color: var(--text);
-      background: #e2e8f0;
-    }
-
-    /* ── PAGE SHELL ── */
-    .page {
-      width: 215.9mm;
-      background: var(--bg);
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* ══════════════════ HEADER ══════════════════ */
-    .cv-header {
-      background: var(--dark);
-      color: #fff;
-      padding: 10mm 13mm 9mm;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8mm;
-    }
-
-    .header-info { flex: 1; min-width: 0; }
-
-    .photo-placeholder {
-      width: 30mm;
-      height: 30mm;
-      border-radius: 50%;
-      border: 2.5px solid #60a5fa;
-      flex-shrink: 0;
-      margin-top: 1mm;
-      overflow: hidden;
-    }
-
-    .photo-placeholder img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center center;
-      display: block;
-    }
-
-    .cv-header h1 {
-      font-size: 22pt;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      color: #fff;
-      line-height: 1.1;
-    }
-
-    .cv-header .subtitle {
-      font-size: 10.5pt;
-      font-weight: 400;
-      color: #93c5fd;
-      margin-top: 3px;
-    }
-
-    .cv-header .cedula {
-      font-size: 8pt;
-      color: #94a3b8;
-      margin-top: 3px;
-    }
-
-    .contact-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 3px 14px;
-      margin-top: 7px;
-    }
-
-    .c-item {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 8.5pt;
-      color: #cbd5e1;
-    }
-
-    .c-item svg {
-      width: 11px;
-      height: 11px;
-      fill: #60a5fa;
-      flex-shrink: 0;
-    }
-
-    /* ══════════════════ BODY ══════════════════ */
-    .cv-body {
-      display: flex;
-      flex: 1;
-    }
-
-    /* ── SIDEBAR ── */
-    .cv-sidebar {
-      width: 68mm;
-      background: var(--sidebar-bg);
-      border-right: 1px solid var(--border);
-      padding: 9mm 7mm 9mm 8mm;
-      flex-shrink: 0;
-    }
-
-    .sb-section { margin-bottom: 7mm; }
-    .sb-section:last-child { margin-bottom: 0; }
-
-    .sb-title {
-      font-size: 7.5pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.3px;
-      color: var(--accent);
-      border-bottom: 1.5px solid var(--accent);
-      padding-bottom: 3px;
-      margin-bottom: 5px;
-    }
-
-    .sk-group { margin-bottom: 5px; }
-    .sk-group:last-child { margin-bottom: 0; }
-
-    .sk-label {
-      font-size: 8.5pt;
-      font-weight: 600;
-      color: var(--dark);
-      margin-bottom: 2.5px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 3px;
-    }
-
-    .tag {
-      background: var(--accent-soft);
-      color: #1d4ed8;
-      font-size: 7.5pt;
-      font-weight: 500;
-      padding: 1.5px 5px;
-      border-radius: 3px;
-      line-height: 1.5;
-    }
-
-    .dot-item {
-      font-size: 9pt;
-      color: var(--text);
-      padding-left: 11px;
-      position: relative;
-      margin-bottom: 3px;
-      line-height: 1.45;
-      text-align: justify;
-    }
-
-    .dot-item::before {
-      content: '›';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 11pt;
-      line-height: 1.05;
-    }
-
-    /* ── MAIN ── */
-    .cv-main {
-      flex: 1;
-      padding: 9mm 11mm 9mm 10mm;
-    }
-
-    .ms { margin-bottom: 7mm; }
-    .ms:last-child { margin-bottom: 0; }
-
-    .ms-title {
-      font-size: 7.5pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.3px;
-      color: var(--accent);
-      border-bottom: 1.5px solid var(--accent);
-      padding-bottom: 3px;
-      margin-bottom: 6px;
-    }
-
-    /* Profile */
-    .profile-p {
-      font-size: 9.5pt;
-      line-height: 1.6;
-      color: var(--text);
-      text-align: justify;
-    }
-
-    /* Experience */
-    .exp { margin-bottom: 5mm; page-break-inside: avoid; }
-    .exp:last-child { margin-bottom: 0; }
-
-    .exp-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 6px;
-    }
-
-    .exp-title {
-      font-size: 10pt;
-      font-weight: 600;
-      color: var(--dark);
-      line-height: 1.3;
-    }
-
-    .exp-period {
-      font-size: 8.5pt;
-      color: var(--accent);
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .exp-org {
-      font-size: 9pt;
-      color: var(--muted);
-      margin: 2px 0 3px;
-      font-style: italic;
-      text-align: justify;
-    }
-
-    .bullets { list-style: none; }
-
-    .bullets li {
-      font-size: 9pt;
-      color: var(--text);
-      padding-left: 12px;
-      position: relative;
-      margin-bottom: 2px;
-      line-height: 1.45;
-      text-align: justify;
-    }
-
-    .bullets li::before {
-      content: '·';
-      position: absolute;
-      left: 2px;
-      color: var(--accent);
-      font-weight: 900;
-      font-size: 13pt;
-      line-height: 0.95;
-    }
-
-    /* Projects */
-    .proj-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-    }
-
-    .proj-card {
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 4px;
-      padding: 5px 8px;
-      page-break-inside: avoid;
-    }
-
-    .proj-name {
-      font-size: 9.5pt;
-      font-weight: 600;
-      color: var(--dark);
-      line-height: 1.3;
-    }
-
-    .proj-badge {
-      font-size: 7pt;
-      color: #d97706;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      margin-left: 4px;
-    }
-
-    .proj-desc {
-      font-size: 8.5pt;
-      color: var(--muted);
-      margin-top: 2px;
-      line-height: 1.4;
-      text-align: justify;
-    }
-
-    .proj-stack {
-      font-size: 7pt;
-      color: #1d4ed8;
-      font-weight: 500;
-      margin-top: 3px;
-    }
-
-    /* Education */
-    .edu { margin-bottom: 5mm; page-break-inside: avoid; }
-    .edu:last-child { margin-bottom: 0; }
-
-    .edu-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 6px;
-    }
-
-    .edu-degree {
-      font-size: 10pt;
-      font-weight: 600;
-      color: var(--dark);
-      line-height: 1.3;
-    }
-
-    .edu-period {
-      font-size: 8.5pt;
-      color: var(--accent);
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .edu-school {
-      font-size: 9pt;
-      color: var(--muted);
-      font-style: italic;
-      margin: 2px 0 2px;
-      text-align: justify;
-    }
-
-    .edu-detail {
-      font-size: 8.5pt;
-      color: var(--text);
-      line-height: 1.45;
-      text-align: justify;
-    }
-
-    /* ══════════════════ PRINT ══════════════════ */
-    @media print {
-      @page { size: letter; margin: 10mm 12mm; }
-
-      body { background: #fff; }
-
-      .page { width: 100%; margin: 0; box-shadow: none; }
-
-      .cv-header,
-      .cv-sidebar,
-      .proj-card,
-      .tag {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-    }
-
-    /* ══════════════════ SCREEN ══════════════════ */
-    @media screen {
-      body { padding: 12mm 0; }
-      .page { box-shadow: 0 4px 30px rgba(0,0,0,.15); }
-    }
-  </style>
+  <title>David Ibañez Marquez — Desarrollador Web · Infraestructura TI · EdTech</title>
+  <meta name="description" content="Licenciado en Informática con más de 12 años en desarrollo web, infraestructura tecnológica y transformación digital educativa en Oaxaca. Tecnología inclusiva y lenguas originarias.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="canonical" href="https://david.ibz.com.mx/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="David Ibañez Marquez — Portafolio profesional">
+  <meta property="og:description" content="Desarrollo web, infraestructura TI y tecnología educativa inclusiva desde Oaxaca.">
+  <meta property="og:url" content="https://david.ibz.com.mx/">
+  <meta property="og:image" content="https://david.ibz.com.mx/img/david.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305070f'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%2322e4ff'%3EDI%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/hero-tierra.webp">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="page">
 
-  <!-- ═══════════════ HEADER ═══════════════ -->
-  <header class="cv-header">
-    <div class="header-info">
-      <h1>David Ibañez Marquez</h1>
-      <div class="subtitle">Licenciado en Informática &nbsp;·&nbsp; Responsable de Aula de Medios &nbsp;·&nbsp; Desarrollador Web Full-Stack</div>
-      <div class="cedula">Cédula Profesional SEP: 10545259 &nbsp;·&nbsp; CURP: IAMD880620HMCBRV02</div>
-      <div class="contact-row">
-        <span class="c-item">
-          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          davidim.im7@gmail.com
-        </span>
-        <span class="c-item">
-          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-          +52 951 247 2194
-        </span>
-        <span class="c-item">
-          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
-          Santa Cruz Xoxocotlán, Oaxaca
-        </span>
-        <span class="c-item">
-          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23.96-.27 1.98-.4 3-.4s2.04.13 3 .4c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.57C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-          github.com/IbZodyack
-        </span>
-        <span class="c-item">
-          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-          est-95.edu.mx
-        </span>
+  <div class="progress" id="progress"></div>
+  <div class="cursor-glow" id="glow"></div>
+
+  <!-- ============ NAVEGACIÓN ============ -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#inicio" class="logo">David<span>.ibz</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#perfil">Perfil</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#educacion">Educación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <a class="nav-cta wa-link" href="#contacto" target="_blank" rel="noopener">
+        <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+        WhatsApp
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ HERO: una sola imagen con zoom automático ============ -->
+  <header class="hero" id="inicio">
+    <div class="hero-bg" data-parallax="0.35"><img src="img/hero-tierra.webp" alt="" fetchpriority="high"></div>
+    <div class="hero-grid"></div>
+    <canvas id="particles" aria-hidden="true"></canvas>
+
+    <div class="container hero-content">
+      <div>
+        <span class="eyebrow anim" style="animation-delay:.1s"><span class="dot"></span> Disponible para proyectos · Oaxaca, MX</span>
+        <h1 class="anim" style="animation-delay:.25s">David<br><span class="grad">Ibañez Marquez</span></h1>
+        <div class="typed anim" style="animation-delay:.4s"><span class="prompt">~$</span> <span id="typed">Desarrollador Web Full-Stack</span><span class="caret">&nbsp;</span></div>
+        <p class="lead anim" style="animation-delay:.55s">
+          Licenciado en Informática con más de 12 años creando plataformas web, redes e infraestructura,
+          y llevando la transformación digital a la educación en la Sierra Norte de Oaxaca.
+        </p>
+        <div class="hero-actions anim" style="animation-delay:.7s">
+          <a class="btn btn-wa wa-link" href="#contacto" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+            Escríbeme por WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#proyectos">
+            Ver proyectos
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="portrait-wrap anim" style="animation-delay:.5s">
+        <div class="ring"></div>
+        <div class="ring r2"></div>
+        <div class="portrait" id="portrait">
+          <img src="img/david.webp" alt="David Ibañez Marquez en el aula de medios" width="800" height="975">
+          <div class="scan"></div>
+        </div>
+        <div class="badge-float b1"><b>12+</b> años en tecnología</div>
+        <div class="badge-float b2"><b>1ª</b> PWA en zapoteco</div>
       </div>
     </div>
-    <div class="photo-placeholder">
-      <img src="foto2.jpg" alt="David Ibañez Marquez">
-    </div>
+
+    <div class="scroll-hint"><div class="mouse"></div>SCROLL</div>
   </header>
 
-  <!-- ═══════════════ BODY ═══════════════ -->
-  <div class="cv-body">
-
-    <!-- ──────── SIDEBAR ──────── -->
-    <aside class="cv-sidebar">
-
-      <div class="sb-section">
-        <div class="sb-title">Habilidades Técnicas</div>
-
-        <div class="sk-group">
-          <div class="sk-label">Frontend</div>
-          <div class="tags">
-            <span class="tag">React</span>
-            <span class="tag">Astro</span>
-            <span class="tag">Tailwind CSS</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">HTML / CSS</span>
-            <span class="tag">Vite</span>
-          </div>
-        </div>
-
-        <div class="sk-group">
-          <div class="sk-label">Backend / Datos</div>
-          <div class="tags">
-            <span class="tag">Java</span>
-            <span class="tag">SQLite</span>
-            <span class="tag">Firestore</span>
-            <span class="tag">IndexedDB · Dexie.js</span>
-          </div>
-        </div>
-
-        <div class="sk-group">
-          <div class="sk-label">Automatización &amp; IA</div>
-          <div class="tags">
-            <span class="tag">n8n</span>
-            <span class="tag">Google Apps Script</span>
-            <span class="tag">MCP</span>
-          </div>
-        </div>
-
-        <div class="sk-group">
-          <div class="sk-label">Infraestructura / Redes</div>
-          <div class="tags">
-            <span class="tag">LAN / WLAN</span>
-            <span class="tag">VoIP</span>
-            <span class="tag">Starlink</span>
-            <span class="tag">Cloudflare Pages</span>
-            <span class="tag">Linux</span>
-            <span class="tag">Windows</span>
-          </div>
-        </div>
-
-        <div class="sk-group">
-          <div class="sk-label">LMS</div>
-          <div class="tags">
-            <span class="tag">Chamilo</span>
-            <span class="tag">Moodle</span>
-            <span class="tag">Google Classroom</span>
-          </div>
-        </div>
-
-        <div class="sk-group">
-          <div class="sk-label">Ofimática</div>
-          <div class="tags">
-            <span class="tag">Microsoft Office</span>
-            <span class="tag">Google Workspace</span>
-            <span class="tag">Only Office</span>
-            <span class="tag">Open Office</span>
-          </div>
-        </div>
-
-        <div class="sk-group">
-          <div class="sk-label">Hardware</div>
-          <div class="tags">
-            <span class="tag">Arduino</span>
-            <span class="tag">Electrónica digital</span>
-            <span class="tag">Robótica básica</span>
-            <span class="tag">Electricidad</span>
-          </div>
-        </div>
-
-        <div class="sk-group">
-          <div class="sk-label">Diseño / Multimedia</div>
-          <div class="tags">
-            <span class="tag">Canva</span>
-            <span class="tag">OBS</span>
-            <span class="tag">Filmora</span>
-            <span class="tag">Paint.net</span>
-            <span class="tag">SketchUp</span>
-          </div>
-        </div>
-
-        <div class="sk-group">
-          <div class="sk-label">Educativo / Gamificación</div>
-          <div class="tags">
-            <span class="tag">Scratch</span>
-            <span class="tag">GeoGebra</span>
-            <span class="tag">Padlet</span>
-            <span class="tag">Quizz</span>
-            <span class="tag">Educaplay</span>
-            <span class="tag">Wordwall</span>
-          </div>
-        </div>
+  <!-- ============ CIFRAS ============ -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid reveal">
+        <div class="stat"><div class="num" data-count="12" data-suffix="+">12+</div><div class="label">Años de experiencia</div></div>
+        <div class="stat"><div class="num" data-count="300">300</div><div class="label">Equipos en red (PREP Oaxaca)</div></div>
+        <div class="stat"><div class="num" data-count="6">6</div><div class="label">Proyectos destacados</div></div>
+        <div class="stat"><div class="num" data-count="8" data-suffix="+">8+</div><div class="label">Años al frente de un aula de medios</div></div>
       </div>
+    </div>
+  </section>
 
-      <div class="sb-section">
-        <div class="sb-title">Idiomas</div>
-        <div class="dot-item">Español — nativo</div>
-        <div class="dot-item">Inglés — comprensión auditiva 40%, oral 30%</div>
-      </div>
-
-      <div class="sb-section">
-        <div class="sb-title">Datos Adicionales</div>
-        <div class="dot-item">Licencia de manejo: auto y motocicleta</div>
-        <div class="dot-item">Disponibilidad de traslado</div>
-        <div class="dot-item">Experiencia en asistencia remota</div>
-        <div class="dot-item">Promotor de ciencia abierta y código libre</div>
-        <div class="dot-item">Rescate cultural y tecnología inclusiva</div>
-      </div>
-
-      <div class="sb-section">
-        <div class="sb-title">Datos Personales</div>
-        <div class="dot-item">Nacimiento: 20 jun. 1988</div>
-        <div class="dot-item">Atizapán de Zaragoza, Méx.</div>
-        <div class="dot-item">Reside: Santa Cruz Xoxocotlán, Oax.</div>
-      </div>
-
-    </aside>
-
-    <!-- ──────── MAIN ──────── -->
-    <main class="cv-main">
-
-      <!-- PERFIL -->
-      <section class="ms">
-        <div class="ms-title">Perfil Profesional</div>
-        <p class="profile-p">
-          Licenciado en Informática con más de 12 años de experiencia en desarrollo web, infraestructura tecnológica y transformación digital educativa. Responsable de aula de medios en la Sierra Norte de Oaxaca, donde diseña plataformas institucionales, administra redes y automatiza procesos. Desarrollador de aplicaciones accesibles e inclusivas que integran tecnología moderna con rescate de lenguas y culturas indígenas — incluyendo la primera PWA de juego en zapoteco xhon. Investigador activo en IA, MCP y tecnologías orientadas a educación abierta y ciencia libre.
+  <!-- ============ PERFIL ============ -->
+  <section class="section" id="perfil">
+    <div class="container about-grid">
+      <div class="about-text">
+        <div class="section-head reveal" style="margin-bottom:2rem">
+          <span class="section-tag">Perfil profesional</span>
+          <h2 class="section-title">Tecnología moderna con <span class="grad">raíz comunitaria</span></h2>
+        </div>
+        <p class="reveal">
+          Soy <strong>Licenciado en Informática</strong> con más de 12 años de experiencia en
+          <strong>desarrollo web, infraestructura tecnológica y transformación digital educativa</strong>.
+          Como responsable de aula de medios en la Sierra Norte de Oaxaca, diseño plataformas institucionales,
+          administro redes y automatizo procesos.
         </p>
-      </section>
-
-      <!-- EXPERIENCIA -->
-      <section class="ms">
-        <div class="ms-title">Experiencia Profesional</div>
-
-        <div class="exp">
-          <div class="exp-row">
-            <div class="exp-title">Responsable de Aula de Medios</div>
-            <div class="exp-period">2018 – Presente</div>
-          </div>
-          <div class="exp-org">Escuela Secundaria Técnica No. 95 · Villa Hidalgo Yalalag, Oaxaca · est-95.edu.mx</div>
-          <ul class="bullets">
-            <li>Diseño, desarrollo y mantenimiento del sitio web y blog institucional; migración WordPress → Astro + Tailwind CSS + Markdown.</li>
-            <li>Administración de Google Workspace for Education, correos institucionales y LMS (Chamilo, Moodle).</li>
-            <li>Automatización de procesos administrativos; instalación y mantenimiento de infraestructura de red escolar.</li>
-            <li>Capacitación docente en TIC; talleres de seguridad digital, control parental y podcasts para radio comunitaria.</li>
-            <li>Investigador y promotor de IA, MCP y tecnologías educativas emergentes orientadas a la ciencia abierta.</li>
-          </ul>
+        <p class="reveal">
+          Desarrollo aplicaciones <strong>accesibles e inclusivas</strong> que unen la tecnología moderna con el
+          rescate de lenguas y culturas indígenas, entre ellas la <strong>primera PWA de juego en zapoteco xhon</strong>.
+          Investigo activamente IA, MCP y tecnologías para la educación abierta y la ciencia libre.
+        </p>
+        <div class="pill-list reveal">
+          <span class="pill">Desarrollo web full-stack</span>
+          <span class="pill">Infraestructura y redes</span>
+          <span class="pill">Automatización e IA</span>
+          <span class="pill">EdTech inclusiva</span>
+          <span class="pill">Código abierto</span>
         </div>
+      </div>
 
-        <div class="exp">
-          <div class="exp-row">
-            <div class="exp-title">Apoyo Técnico y Capacitación Municipal</div>
-            <div class="exp-period">2023 – 2025</div>
-          </div>
-          <div class="exp-org">Ayuntamiento de Villa Hidalgo Yalalag, Oaxaca · (en nómina)</div>
-          <ul class="bullets">
+      <div class="values">
+        <div class="value glass reveal right">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+          <div><h3>Desarrollo web moderno</h3><p>Sitios y PWA rápidos con React, Astro y Tailwind, pensados para funcionar sin conexión.</p></div>
+        </div>
+        <div class="value glass reveal right" data-delay="120">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg></div>
+          <div><h3>Infraestructura y conectividad</h3><p>Redes LAN/WLAN, VoIP y enlaces Starlink para comunidades e instituciones.</p></div>
+        </div>
+        <div class="value glass reveal right" data-delay="240">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M7 10v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></svg></div>
+          <div><h3>Educación y cultura</h3><p>Capacitación docente, seguridad digital y tecnología al servicio de las lenguas originarias.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BANDA PARALLAX 1 ============ -->
+  <div class="band">
+    <div class="band-img" data-parallax="0.25"><img src="img/circuito.webp" alt="" loading="lazy"></div>
+    <blockquote class="reveal zoom">
+      El código abierto también <span class="grad">habla zapoteco</span>.
+      <cite>— CIENCIA ABIERTA · TECNOLOGÍA INCLUSIVA</cite>
+    </blockquote>
+  </div>
+
+  <!-- ============ HABILIDADES ============ -->
+  <section class="section" id="habilidades">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Stack y habilidades</span>
+        <h2 class="section-title">Del <span class="grad">frontend</span> al cableado de red</h2>
+        <p class="section-sub">Herramientas que uso a diario para construir, conectar y enseñar.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card glass reveal"><h3><span class="n">01</span> Frontend</h3><div class="tags"><span class="tag">React</span><span class="tag">Astro</span><span class="tag">Tailwind CSS</span><span class="tag">JavaScript</span><span class="tag">HTML / CSS</span><span class="tag">Vite</span></div></div>
+        <div class="skill-card glass reveal" data-delay="80"><h3><span class="n">02</span> Backend y datos</h3><div class="tags"><span class="tag">Java</span><span class="tag">SQLite</span><span class="tag">Firestore</span><span class="tag">IndexedDB</span><span class="tag">Dexie.js</span></div></div>
+        <div class="skill-card glass reveal" data-delay="160"><h3><span class="n">03</span> Automatización e IA</h3><div class="tags"><span class="tag">n8n</span><span class="tag">Google Apps Script</span><span class="tag">MCP</span></div></div>
+        <div class="skill-card glass reveal"><h3><span class="n">04</span> Infraestructura y redes</h3><div class="tags"><span class="tag">LAN / WLAN</span><span class="tag">VoIP</span><span class="tag">Starlink</span><span class="tag">Cloudflare Pages</span><span class="tag">Linux</span><span class="tag">Windows</span></div></div>
+        <div class="skill-card glass reveal" data-delay="80"><h3><span class="n">05</span> Plataformas educativas</h3><div class="tags"><span class="tag">Chamilo</span><span class="tag">Moodle</span><span class="tag">Google Classroom</span><span class="tag">Google Workspace</span></div></div>
+        <div class="skill-card glass reveal" data-delay="160"><h3><span class="n">06</span> Hardware</h3><div class="tags"><span class="tag">Arduino</span><span class="tag">Electrónica digital</span><span class="tag">Robótica básica</span><span class="tag">Electricidad</span></div></div>
+        <div class="skill-card glass reveal"><h3><span class="n">07</span> Diseño y multimedia</h3><div class="tags"><span class="tag">Canva</span><span class="tag">OBS</span><span class="tag">Filmora</span><span class="tag">Paint.net</span><span class="tag">SketchUp</span></div></div>
+        <div class="skill-card glass reveal" data-delay="80"><h3><span class="n">08</span> Gamificación educativa</h3><div class="tags"><span class="tag">Scratch</span><span class="tag">GeoGebra</span><span class="tag">Padlet</span><span class="tag">Quizizz</span><span class="tag">Educaplay</span><span class="tag">Wordwall</span></div></div>
+        <div class="skill-card glass reveal" data-delay="160"><h3><span class="n">09</span> Ofimática e idiomas</h3><div class="tags"><span class="tag">Microsoft Office</span><span class="tag">OnlyOffice</span><span class="tag">OpenOffice</span><span class="tag">Español nativo</span><span class="tag">Inglés básico</span></div></div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>React</span><span>Astro</span><span>Tailwind</span><span>PWA</span><span>Offline-first</span><span>n8n</span><span>MCP</span><span>Starlink</span><span>Linux</span><span>Moodle</span><span>Arduino</span><span>Zapoteco xhon</span>
+          <span>React</span><span>Astro</span><span>Tailwind</span><span>PWA</span><span>Offline-first</span><span>n8n</span><span>MCP</span><span>Starlink</span><span>Linux</span><span>Moodle</span><span>Arduino</span><span>Zapoteco xhon</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BANDA PARALLAX 2 ============ -->
+  <div class="band">
+    <div class="band-img" data-parallax="0.25"><img src="img/servidores.webp" alt="" loading="lazy"></div>
+    <blockquote class="reveal zoom">
+      De una red de <span class="grad">300 equipos</span> a la conectividad de la Sierra Norte.
+      <cite>— INFRAESTRUCTURA QUE CONECTA</cite>
+    </blockquote>
+  </div>
+
+  <!-- ============ EXPERIENCIA ============ -->
+  <section class="section" id="experiencia">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Experiencia profesional</span>
+        <h2 class="section-title">Trayectoria <span class="grad">en línea de tiempo</span></h2>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <div class="line-fill" id="lineFill"></div>
+
+        <article class="job glass reveal">
+          <div class="job-top"><h3>Responsable de Aula de Medios</h3><span class="when">2018 — Presente</span></div>
+          <div class="where">Escuela Secundaria Técnica No. 95 · Villa Hidalgo Yalalag, Oaxaca</div>
+          <ul>
+            <li>Diseño, desarrollo y mantenimiento del sitio web y blog institucional; migración de WordPress a Astro + Tailwind CSS + Markdown.</li>
+            <li>Administración de Google Workspace for Education, correos institucionales y LMS (Chamilo, Moodle).</li>
+            <li>Automatización de procesos administrativos; instalación y mantenimiento de la red escolar.</li>
+            <li>Capacitación docente en TIC; talleres de seguridad digital, control parental y podcasts para radio comunitaria.</li>
+            <li>Investigación y promoción de IA, MCP y tecnologías educativas emergentes orientadas a la ciencia abierta.</li>
+          </ul>
+        </article>
+
+        <article class="job glass reveal">
+          <div class="job-top"><h3>Apoyo Técnico y Capacitación Municipal</h3><span class="when">2023 — 2025</span></div>
+          <div class="where">H. Ayuntamiento de Villa Hidalgo Yalalag, Oaxaca</div>
+          <ul>
             <li>Administración del sitio web oficial del municipio y capacitación al personal de la radio comunitaria.</li>
             <li>Instalación de redes inalámbricas Starlink en instituciones y oficinas municipales; mantenimiento de equipos.</li>
-            <li>Clases de computación en secundaria y primaria con educación 3.0 y gamificación (Scratch, Padlet, Educaplay, Wordwall).</li>
-            <li>Talleres de seguridad digital (sexting, grooming, adicciones tecnológicas) para alumnos, padres y docentes.</li>
+            <li>Clases de computación en primaria y secundaria con educación 3.0 y gamificación.</li>
+            <li>Talleres de seguridad digital (sexting, grooming, adicciones tecnológicas) para alumnos, madres, padres y docentes.</li>
           </ul>
-        </div>
+        </article>
 
-        <div class="exp">
-          <div class="exp-row">
-            <div class="exp-title">Infraestructura TI — PREP Oaxaca</div>
-            <div class="exp-period">2016</div>
-          </div>
-          <div class="exp-org">Programa de Resultados Electorales Preliminares · Elecciones Gubernamentales, Estado de Oaxaca</div>
-          <ul class="bullets">
-            <li>Montaje de red en edificio central: 300 equipos + call center VoIP; instalación de CAT en distritos electorales del estado.</li>
-            <li>Proceso de mapeo, escaneo y digitalización de actas electorales en tiempo real.</li>
+        <article class="job glass reveal">
+          <div class="job-top"><h3>Infraestructura TI — PREP Oaxaca</h3><span class="when">2016</span></div>
+          <div class="where">Programa de Resultados Electorales Preliminares · Elecciones Gubernamentales</div>
+          <ul>
+            <li>Montaje de red en el edificio central: 300 equipos y call center VoIP; instalación de centros de acopio en distritos electorales.</li>
+            <li>Mapeo, escaneo y digitalización de actas electorales en tiempo real.</li>
           </ul>
-        </div>
+        </article>
 
-        <div class="exp">
-          <div class="exp-row">
-            <div class="exp-title">Técnico en Mantenimiento de Cómputo — Negocio Propio</div>
-            <div class="exp-period">2012 – 2018</div>
-          </div>
-          <div class="exp-org">Servicio independiente · Oaxaca de Juárez</div>
-          <ul class="bullets">
-            <li>Mantenimiento preventivo/correctivo a equipos de cómputo y redes alámbricas e inalámbricas; atención presencial y remota a clientes particulares y PyMEs durante 6 años.</li>
+        <article class="job glass reveal">
+          <div class="job-top"><h3>Técnico en Mantenimiento de Cómputo</h3><span class="when">2012 — 2018</span></div>
+          <div class="where">Negocio propio · Oaxaca de Juárez</div>
+          <ul>
+            <li>Mantenimiento preventivo y correctivo de equipos de cómputo y redes alámbricas e inalámbricas.</li>
+            <li>Atención presencial y remota a clientes particulares y PyMEs durante 6 años.</li>
           </ul>
-        </div>
+        </article>
 
-        <div class="exp">
-          <div class="exp-row">
-            <div class="exp-title">Prácticas Profesionales — Desarrollador Web</div>
-            <div class="exp-period">2013 · 6 meses</div>
-          </div>
-          <div class="exp-org">Sistema DIF Oaxaca · Vicente Guerrero 114, Miguel Alemán, 68120 Oaxaca de Juárez</div>
-          <ul class="bullets">
-            <li>Actualización de contenidos, mejoras de diseño, módulos, funcionalidades y validaciones del sitio web institucional.</li>
+        <article class="job glass reveal">
+          <div class="job-top"><h3>Desarrollador Web (prácticas profesionales)</h3><span class="when">2013 · 6 meses</span></div>
+          <div class="where">Sistema DIF Oaxaca</div>
+          <ul>
+            <li>Actualización de contenidos, mejoras de diseño, módulos, funcionalidades y validaciones del sitio institucional.</li>
           </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BANDA PARALLAX 3 ============ -->
+  <div class="band">
+    <div class="band-img" data-parallax="0.25"><img src="img/codigo.webp" alt="" loading="lazy"></div>
+    <blockquote class="reveal zoom">
+      Ideas que se vuelven <span class="grad">aplicaciones reales</span>.
+      <cite>— PROYECTOS DESTACADOS</cite>
+    </blockquote>
+  </div>
+
+  <!-- ============ PROYECTOS ============ -->
+  <section class="section" id="proyectos">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Proyectos destacados</span>
+        <h2 class="section-title">Software con <span class="grad">impacto social</span></h2>
+        <p class="section-sub">Aplicaciones educativas, culturales y de negocio, de la idea al despliegue.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project glass featured reveal tilt">
+          <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
+          <h3>Lotería Dill Wihall</h3>
+          <p>La primera PWA de juego en zapoteco xhon: bilingüe español–zapoteco, con audio y accesibilidad. Tecnología al servicio de la preservación de una lengua originaria.</p>
+          <div class="stack">React · Vite · Tailwind CSS · PWA</div>
+        </article>
+
+        <article class="project glass reveal tilt" data-delay="100">
+          <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+          <h3>MetaMex <span class="status">en desarrollo</span></h3>
+          <p>PWA offline-first para diagnóstico sociolingüístico, en colaboración con SECIHTI y la Universidad de Querétaro.</p>
+          <div class="stack">React 18 · Dexie.js · KoboToolbox · Cloudflare</div>
+        </article>
+
+        <article class="project glass reveal tilt">
+          <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          <h3>Teqio Platform <span class="status">en desarrollo</span></h3>
+          <p>Plataforma educativa institucional con generador automático de horarios escolares (Gen-Teqio).</p>
+          <div class="stack">React · Gen-Teqio</div>
+        </article>
+
+        <article class="project glass reveal tilt" data-delay="100">
+          <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3>est-95.edu.mx</h3>
+          <p>Sitio y blog institucional: rediseño completo y migración de WordPress a tecnología moderna con contenidos en Markdown.</p>
+          <div class="stack">Astro · Tailwind CSS · Markdown</div>
+          <a class="p-link" href="https://est-95.edu.mx" target="_blank" rel="noopener">Visitar sitio →</a>
+        </article>
+
+        <article class="project glass reveal tilt" data-delay="200">
+          <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20.5" r="1"/><circle cx="18" cy="20.5" r="1"/></svg></div>
+          <h3>VentasZorro</h3>
+          <p>Modernización de un sistema de ventas a plazos: migración completa de tecnología y datos en tiempo real.</p>
+          <div class="stack">Java / SQLite → React + Firestore</div>
+        </article>
+
+        <article class="project glass reveal tilt">
+          <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg></div>
+          <h3>Champion School</h3>
+          <p>Landing page para una escuela de inglés en Puerto Escondido, Oaxaca.</p>
+          <div class="stack">React</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BANDA PARALLAX 4 ============ -->
+  <div class="band">
+    <div class="band-img" data-parallax="0.25"><img src="img/aula.webp" alt="" loading="lazy"></div>
+    <blockquote class="reveal zoom">
+      Enseñar tecnología es <span class="grad">abrir puertas</span>.
+      <cite>— FORMACIÓN Y DOCENCIA</cite>
+    </blockquote>
+  </div>
+
+  <!-- ============ EDUCACIÓN ============ -->
+  <section class="section" id="educacion">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Formación académica</span>
+        <h2 class="section-title">Bases <span class="grad">sólidas</span></h2>
+      </div>
+      <div class="edu-grid">
+        <div class="edu glass reveal">
+          <div class="year">2017</div>
+          <h3>Licenciatura en Informática</h3>
+          <div class="school">Instituto Tecnológico del Valle de Oaxaca (ITVO)</div>
+          <p>Titulado, con cédula profesional expedida por la SEP.</p>
         </div>
-
-      </section>
-
-      <!-- PROYECTOS -->
-      <section class="ms">
-        <div class="ms-title">Proyectos Destacados</div>
-        <div class="proj-grid">
-
-          <div class="proj-card">
-            <div class="proj-name">Lotería Dill Wihall</div>
-            <div class="proj-desc">Primera PWA de juego en zapoteco xhon — bilingüe español/zapoteco con audio y accesibilidad.</div>
-            <div class="proj-stack">React · Vite · Tailwind CSS · IbZodyack/loteria</div>
-          </div>
-
-          <div class="proj-card">
-            <div class="proj-name">MetaMex <span class="proj-badge">en desarrollo</span></div>
-            <div class="proj-desc">PWA offline-first para diagnóstico sociolingüístico. Colaboración SECIHTI / Univ. de Querétaro.</div>
-            <div class="proj-stack">React 18 · Dexie.js · KoboToolbox · Cloudflare · IbZodyack/metamex</div>
-          </div>
-
-          <div class="proj-card">
-            <div class="proj-name">Teqio Platform <span class="proj-badge">en desarrollo</span></div>
-            <div class="proj-desc">Plataforma educativa institucional con generador de horarios (Gen-Teqio). app.est-95.edu.mx</div>
-            <div class="proj-stack">React · IbZodyack/teqio · IbZodyack/gen-teqio</div>
-          </div>
-
-          <div class="proj-card">
-            <div class="proj-name">VentasZorro</div>
-            <div class="proj-desc">Modernización de sistema de ventas a plazo; migración completa de tecnología y datos en tiempo real.</div>
-            <div class="proj-stack">Java/SQLite → React + Firestore · IbZodyack/ventas-zorro-repo</div>
-          </div>
-
-          <div class="proj-card">
-            <div class="proj-name">est-95.edu.mx</div>
-            <div class="proj-desc">Sitio web y blog institucional. Rediseño y migración a tecnología moderna con gestión en Markdown.</div>
-            <div class="proj-stack">WordPress → Astro · Tailwind · MD · IbZodyack/tecnica-95</div>
-          </div>
-
-          <div class="proj-card">
-            <div class="proj-name">Champion School</div>
-            <div class="proj-desc">Landing page para escuela de inglés en Puerto Escondido, Oaxaca.</div>
-            <div class="proj-stack">React · IbZodyack/champion-school</div>
-          </div>
-
+        <div class="edu glass reveal" data-delay="100">
+          <div class="year">2007</div>
+          <h3>Bachillerato Tecnológico</h3>
+          <div class="school">CECyTE No. 1 «Oaxaca»</div>
+          <p>Técnico en Mantenimiento de Equipo y Sistemas: instalaciones eléctricas y de cómputo, mantenimiento de sistemas y redes LAN.</p>
         </div>
-      </section>
-
-      <!-- EDUCACIÓN -->
-      <section class="ms">
-        <div class="ms-title">Educación</div>
-
-        <div class="edu">
-          <div class="edu-row">
-            <div class="edu-degree">Licenciatura en Informática</div>
-            <div class="edu-period">Ago 2007 – Feb 2017</div>
-          </div>
-          <div class="edu-school">Instituto Tecnológico del Valle de Oaxaca (ITVO) · Cédula Profesional: 10545259 (SEP, 18 sep. 2017)</div>
+        <div class="edu glass reveal" data-delay="200">
+          <div class="year">2003</div>
+          <h3>Computación e Inglés</h3>
+          <div class="school">Colegio Nacional de Capacitación Intensiva (CNCI)</div>
+          <p>Certificado y diploma en electrónica digital, programación web e inglés práctico.</p>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="edu">
-          <div class="edu-row">
-            <div class="edu-degree">Bachillerato Tecnológico — Técnico en Mantenimiento de Equipo y Sistemas</div>
-            <div class="edu-period">2004 – 2007</div>
-          </div>
-          <div class="edu-school">CECyTE No. 1 "Oaxaca" · Tlalixtac de Cabrera, Oaxaca · Promedio: 8.5</div>
-          <div class="edu-detail">Competencias: instalación eléctrica y de cómputo · mantenimiento preventivo/correctivo por software · mantenimiento a sistemas de información · instalación y mantenimiento de redes LAN.</div>
+  <!-- ============ CONTACTO ============ -->
+  <section class="contact" id="contacto">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Contacto</span>
+        <h2 class="section-title">¿Tienes un proyecto en mente? <span class="grad">Hablemos.</span></h2>
+        <p class="section-sub">Desarrollo web, redes, automatización o capacitación: escríbeme y te respondo por WhatsApp.</p>
+      </div>
+      <div class="contact-card glass reveal zoom">
+        <div class="contact-actions">
+          <a class="btn btn-wa big wa-link" href="#contacto" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+            Enviar mensaje por WhatsApp
+          </a>
         </div>
-
-        <div class="edu">
-          <div class="edu-row">
-            <div class="edu-degree">Computación e Inglés — Mantenimiento y Reparación de Computadoras</div>
-            <div class="edu-period">~2003</div>
-          </div>
-          <div class="edu-school">Colegio Nacional de Capacitación Intensiva (CNCI) · Calz. Porfirio Díaz #226, Reforma, 68050 Oaxaca de Juárez</div>
-          <div class="edu-detail">Certificado y Diploma en: electrónica digital · programación web · inglés práctico.</div>
+        <div class="contact-meta">
+          <a href="mailto:davidim.im7@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+            davidim.im7@gmail.com
+          </a>
+          <a href="https://github.com/IbZodyack" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+            github.com/IbZodyack
+          </a>
+          <a href="https://est-95.edu.mx" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            est-95.edu.mx
+          </a>
         </div>
+      </div>
+    </div>
+  </section>
 
-      </section>
+  <footer>
+    <div class="container">
+      <span>© <span id="year">2026</span> David Ibañez Marquez · Oaxaca, México</span>
+      <span>Imágenes de fondo: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (licencia libre)</span>
+    </div>
+  </footer>
 
-    </main>
-  </div><!-- cv-body -->
-</div><!-- page -->
+  <a class="wa-float wa-link" id="waFloat" href="#contacto" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <span class="tip">¿Platicamos?</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+  </a>
+
+  <!-- Ícono de WhatsApp (se reutiliza con <use href="#i-wa">) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></symbol>
+  </svg>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>
