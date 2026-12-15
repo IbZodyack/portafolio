@@ -1,4 +1,4 @@
-// Portafolio — David Ibañez Marquez · david.ibz.com.mx
+// Portafolio — David Ibáñez Márquez · david.ibz.com.mx
 (() => {
   // ---- Contacto por WhatsApp: el número se cambia solo aquí ----
   const WA_NUMERO = '529512472194';
